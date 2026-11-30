@@ -49,17 +49,14 @@
     <script>
         const grid = document.getElementById('grid-juegos');
         
-        // Calcula el total real de juegos (sueltos + dentro de sagas)
         let totalJuegos = 0;
         LISTA_JUEGOS.forEach(item => {
             totalJuegos += item.esSaga ? item.juegos.length : 1;
         });
         document.getElementById('contador-juegos').textContent = `🟢 ${totalJuegos} JUEGOS`;
 
-        // Dibuja la cuadrícula principal
         LISTA_JUEGOS.forEach((item, index) => {
             if (item.esSaga) {
-                // Crea palabras clave con los nombres de todos los juegos de dentro para el buscador
                 const palabrasClave = (item.nombre + " " + item.juegos.map(j => j.nombre).join(" ")).toLowerCase();
                 
                 grid.innerHTML += `
@@ -74,8 +71,8 @@
                 `;
             } else {
                 const enlace = item.tipo === 'ugs' 
-                    ? `jugar.html?tipo=ugs&archivo=${encodeURIComponent(item.archivo)}` 
-                    : `jugar.html?tipo=${item.tipo}&url=${encodeURIComponent(item.url)}`;
+                    ? `jokau.html?tipo=ugs&archivo=${encodeURIComponent(item.archivo)}` 
+                    : `jokau.html?tipo=${item.tipo}&url=${encodeURIComponent(item.url)}`;
                 const badgeHTML = item.etiqueta ? `<span class="badge">${item.etiqueta}</span>` : '';
                 
                 grid.innerHTML += `
@@ -91,7 +88,6 @@
             }
         });
 
-        // Funciones para abrir y cerrar las Sagas
         function abrirSaga(index) {
             const saga = LISTA_JUEGOS[index];
             document.getElementById('titulo-saga').textContent = `${saga.icono} ${saga.nombre}`;
@@ -100,8 +96,8 @@
 
             saga.juegos.forEach(juego => {
                 const enlace = juego.tipo === 'ugs' 
-                    ? `jugar.html?tipo=ugs&archivo=${encodeURIComponent(juego.archivo)}` 
-                    : `jugar.html?tipo=${juego.tipo}&url=${encodeURIComponent(juego.url)}`;
+                    ? `jokau.html?tipo=ugs&archivo=${encodeURIComponent(juego.archivo)}` 
+                    : `jokau.html?tipo=${juego.tipo}&url=${encodeURIComponent(juego.url)}`;
 
                 gridSaga.innerHTML += `
                     <a href="${enlace}" class="game-tile" style="height: 180px;">
@@ -125,7 +121,6 @@
             if (e.target.id === 'modal-saga') cerrarModal();
         }
 
-        // Buscador en tiempo real (busca tanto sagas como juegos de dentro)
         function filtrarJuegos() {
             const texto = document.getElementById('buscador').value.toLowerCase();
             document.querySelectorAll('#grid-juegos .game-tile').forEach(tarjeta => {
@@ -134,7 +129,6 @@
             });
         }
 
-        // Filtro por botones de categoría
         function filtrarCategoria(cat, boton) {
             document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
             boton.classList.add('activo');
@@ -153,9 +147,8 @@
             });
         }
 
-        // Tecla ESC cierra primero el modal de saga; si no hay modal, activa el modo pánico
         function modoPanico() {
-            window.top.location.replace("https://classroom.google.com");
+            window.top.location.replace("https://google.com");
         }
 
         document.addEventListener('keydown', e => {
@@ -171,6 +164,8 @@
     </script>
 
 </body>
+</html>
+
 </html>
 </body>
 </html>
