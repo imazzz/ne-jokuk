@@ -17,7 +17,7 @@
         </div>
 
         <div class="nav-actions">
-            <div class="stats-pill">🟢 ONLINE</div>
+            <div class="stats-pill" id="contador-juegos">0 JUEGOS</div>
             <button class="panic-btn" onclick="modoPanico()" title="Pulsa ESC para salir rápido">🚨 ESCAPE [ESC]</button>
         </div>
     </nav>
@@ -30,92 +30,35 @@
         <button class="filtro-btn" onclick="filtrarCategoria('deportes', this)">⚽ Deportes</button>
     </div>
 
-    <main class="poki-grid" id="grid-juegos">
-        
-        <!-- JUEGO 1: DESTACADO GIGANTE (2x2) -->
-        <a href="juego1.html" class="game-tile tile-grande" data-categoria="habilidad" data-nombre="atrapa el cuadrado reflejos">
-            <span class="badge">🔥 TOP 1</span>
-            <div class="tile-icon">🎯</div>
-            <div class="tile-info">
-                <h3>Atrapa el Cuadrado</h3>
-                <span>Habilidad • Reflejos</span>
-            </div>
-        </a>
+    <!-- AQUÍ SE GENERAN TODOS TUS JUEGOS AUTOMÁTICAMENTE -->
+    <main class="poki-grid" id="grid-juegos"></main>
 
-        <!-- SLOT 2: TARJETA ANCHA -->
-        <a href="#" class="game-tile tile-ancho locked" data-categoria="accion" data-nombre="slot 2">
-            <span class="badge new">SLOT #2</span>
-            <div class="tile-icon">🚀</div>
-            <div class="tile-info">
-                <h3>Juego #2</h3>
-                <span>Acción</span>
-            </div>
-        </a>
-
-        <!-- SLOT 3: TARJETA ALTA -->
-        <a href="#" class="game-tile tile-alto locked" data-categoria="arcade" data-nombre="slot 3">
-            <span class="badge new">SLOT #3</span>
-            <div class="tile-icon">👾</div>
-            <div class="tile-info">
-                <h3>Juego #3</h3>
-                <span>Arcade</span>
-            </div>
-        </a>
-
-        <!-- SLOTS 4 AL 12 -->
-        <a href="#" class="game-tile locked" data-categoria="habilidad" data-nombre="slot 4">
-            <div class="tile-icon">⚡</div>
-            <div class="tile-info"><h3>Juego #4</h3><span>Habilidad</span></div>
-        </a>
-
-        <a href="#" class="game-tile locked" data-categoria="accion" data-nombre="slot 5">
-            <div class="tile-icon">🏎️</div>
-            <div class="tile-info"><h3>Juego #5</h3><span>Acción</span></div>
-        </a>
-
-        <a href="#" class="game-tile tile-ancho locked" data-categoria="deportes" data-nombre="slot 6">
-            <div class="tile-icon">⚽</div>
-            <div class="tile-info"><h3>Juego #6</h3><span>Deportes</span></div>
-        </a>
-
-        <a href="#" class="game-tile locked" data-categoria="arcade" data-nombre="slot 7">
-            <div class="tile-icon">🐍</div>
-            <div class="tile-info"><h3>Juego #7</h3><span>Arcade</span></div>
-        </a>
-
-        <a href="#" class="game-tile locked" data-categoria="habilidad" data-nombre="slot 8">
-            <div class="tile-icon">🧠</div>
-            <div class="tile-info"><h3>Juego #8</h3><span>Habilidad</span></div>
-        </a>
-
-        <a href="#" class="game-tile locked" data-categoria="accion" data-nombre="slot 9">
-            <div class="tile-icon">🔫</div>
-            <div class="tile-info"><h3>Juego #9</h3><span>Acción</span></div>
-        </a>
-
-        <a href="#" class="game-tile locked" data-categoria="arcade" data-nombre="slot 10">
-            <div class="tile-icon">🧱</div>
-            <div class="tile-info"><h3>Juego #10</h3><span>Arcade</span></div>
-        </a>
-
-        <a href="#" class="game-tile locked" data-categoria="deportes" data-nombre="slot 11">
-            <div class="tile-icon">🏀</div>
-            <div class="tile-info"><h3>Juego #11</h3><span>Deportes</span></div>
-        </a>
-
-        <a href="#" class="game-tile locked" data-categoria="accion" data-nombre="slot 12">
-            <div class="tile-icon">⚔️</div>
-            <div class="tile-info"><h3>Juego #12</h3><span>Acción</span></div>
-        </a>
-
-    </main>
-
+    <!-- CARGA TU LISTA DE JUEGOS -->
+    <script src="juegos.js"></script>
     <script>
+        const grid = document.getElementById('grid-juegos');
+        document.getElementById('contador-juegos').textContent = `🟢 ${LISTA_JUEGOS.length} JUEGOS`;
+
+        // Dibuja todas las tarjetas automáticamente
+        LISTA_JUEGOS.forEach(juego => {
+            const enlace = `jugar.html?tipo=${juego.tipo}&url=${encodeURIComponent(juego.url)}`;
+            const badgeHTML = juego.etiqueta ? `<span class="badge">${juego.etiqueta}</span>` : '';
+            
+            grid.innerHTML += `
+                <a href="${enlace}" class="game-tile ${juego.tamano || ''}" data-categoria="${juego.categoria}" data-nombre="${juego.nombre.toLowerCase()}">
+                    ${badgeHTML}
+                    <div class="tile-icon">${juego.icono}</div>
+                    <div class="tile-info">
+                        <h3>${juego.nombre}</h3>
+                        <span>${juego.categoria.toUpperCase()}</span>
+                    </div>
+                </a>
+            `;
+        });
+
         function filtrarJuegos() {
             const texto = document.getElementById('buscador').value.toLowerCase();
-            const tarjetas = document.querySelectorAll('.game-tile');
-
-            tarjetas.forEach(tarjeta => {
+            document.querySelectorAll('.game-tile').forEach(tarjeta => {
                 const nombre = tarjeta.getAttribute('data-nombre');
                 tarjeta.style.display = nombre.includes(texto) ? 'flex' : 'none';
             });
@@ -125,14 +68,9 @@
             document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
             boton.classList.add('activo');
 
-            const tarjetas = document.querySelectorAll('.game-tile');
-            tarjetas.forEach(tarjeta => {
+            document.querySelectorAll('.game-tile').forEach(tarjeta => {
                 const categoriaJuego = tarjeta.getAttribute('data-categoria');
-                if (cat === 'todos' || categoriaJuego === cat) {
-                    tarjeta.style.display = 'flex';
-                } else {
-                    tarjeta.style.display = 'none';
-                }
+                tarjeta.style.display = (cat === 'todos' || categoriaJuego === cat) ? 'flex' : 'none';
             });
         }
 
@@ -140,12 +78,14 @@
             window.top.location.replace("https://google.com");
         }
 
-        document.addEventListener('keydown', function(e) {
-            if (e.key === "Escape") {
-                modoPanico();
-            }
+        document.addEventListener('keydown', e => {
+            if (e.key === "Escape") modoPanico();
         });
     </script>
+
+</body>
+</html>
+
 
 </body>
 </html>
