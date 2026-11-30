@@ -137,6 +137,85 @@ const LISTA_JUEGOS = [
             { nombre: "Papa's Freezeria", icono: "🍨", tipo: "ugs", archivo: "clpapasfreezeria.html" },
             { nombre: "Papa's Taco Mia", icono: "🌮", tipo: "ugs", archivo: "clpapastacomia.html" },
             { nombre: "Papa's Hot Doggeria", icono: "🌭", tipo: "ugs", archivo: "clpapashotdoggeria.html" },
+            { nombre: "Papa's Bakeria", icono: "🥧", tipo: "ugs", archivo: "clpapabakeria.html" },
+{ nombre: "Papa's Donuteria", icono: "🍩", tipo: "ugs", archivo: "clpapadonut.html" }
+]
+},
+{
+nombre: "Saga GTA",
+categoria: "accion",
+icono: "🚓",
+tamano: "",
+esSaga: true,
+juegos: [
+{ nombre: "GTA Chinatown Wars (NDS)", icono: "🐉", tipo: "ugs", archivo: "clgtachina.html" },
+{ nombre: "GTA Advance (GBA)", icono: "🚗", tipo: "ugs", archivo: "clgrandtheftautoadvance.html" },
+{ nombre: "GTA 1 (PS1)", icono: "🏙️", tipo: "ugs", archivo: "clgta.html" },
+{ nombre: "GTA 2 (PS1)", icono: "🔫", tipo: "ugs", archivo: "clgta22.html" }
+]
+},
+{
+nombre: "Saga Moto X3M",
+categoria: "deportes",
+icono: "🏍️",
+tamano: "",
+esSaga: true,
+juegos: [
+{ nombre: "Moto X3M 1", icono: "🏍️", tipo: "ugs", archivo: "clmotox3mm.html" },
+{ nombre: "Moto X3M 2", icono: "🔥", tipo: "ugs", archivo: "clmotox3m2.html" },
+{ nombre: "Moto X3M 3", icono: "⚡", tipo: "ugs", archivo: "clmotox3m3.html" },
+{ nombre: "Moto X3M Pool Party", icono: "🏊", tipo: "ugs", archivo: "clmotox3mpoolparty.html" },
+{ nombre: "Moto X3M Spooky Land", icono: "🎃", tipo: "ugs", archivo: "clmotox3mspookyland.html" },
+{ nombre: "Moto X3M Winter", icono: "❄️", tipo: "ugs", archivo: "clmotox3mwinter.html" }
+]
+},
+{
+nombre: "Saga Vex",
+categoria: "habilidad",
+icono: "🤸",
+tamano: "",
+esSaga: true,
+juegos: [
+{ nombre: "Vex 3", icono: "3️⃣", tipo: "ugs", archivo: "clvex3.html" },
+{ nombre: "Vex 4", icono: "4️⃣", tipo: "ugs", archivo: "clvex4.html" },
+{ nombre: "Vex 5", icono: "5️⃣", tipo: "ugs", archivo: "clvex5.html" },
+{ nombre: "Vex 6", icono: "6️⃣", tipo: "ugs", archivo: "clvex6.html" },
+{ nombre: "Vex 7", icono: "7️⃣", tipo: "ugs", archivo: "clvex7.html" },
+{ nombre: "Vex 8", icono: "8️⃣", tipo: "ugs", archivo: "clvex8.html" },
+{ nombre: "Vex X3M", icono: "🏍️", tipo: "ugs", archivo: "clvexx3m.html" }
+]
+},
+{
+nombre: "Saga Friday Night Funkin",
+categoria: "habilidad",
+icono: "🎤",
+tamano: "",
+esSaga: true,
+juegos: [
+{ nombre: "FNF Original", icono: "🎤", tipo: "ugs", archivo: "clfridaynightfunkin.html" },
+{ nombre: "FNF VS Whitty", icono: "💣", tipo: "ugs", archivo: "clfnfwhitty.html" },
+{ nombre: "FNF VS Tricky", icono: "🤡", tipo: "ugs", archivo: "clfnftricky.html" },
+{ nombre: "FNF VS Impostor v4", icono: "🚀", tipo: "ugs", archivo: "clfnfimposterv4.html" },
+{ nombre: "FNF Indie Cross", icono: "☕", tipo: "ugs", archivo: "clfnfindiecross.html" },
+{ nombre: "FNF VS Sonic.Exe", icono: "🦔", tipo: "ugs", archivo: "clfnfsonicexe4.html" },
+{ nombre: "FNF VS Shaggy", icono: "🐶", tipo: "ugs", archivo: "clshaggy.html" }
+]
+},
+{
+nombre: "Saga Bloons TD",
+categoria: "arcade",
+icono: "🎈",
+tamano: "",
+esSaga: true,
+juegos: [
+{ nombre: "Bloons TD 1", icono: "🎈", tipo: "ugs", archivo: "clbloonsTD1.html" },
+{ nombre: "Bloons TD 2", icono: "🎯", tipo: "ugs", archivo: "clbloonsTD2.html" },
+{ nombre: "Bloons TD 3", icono: "🐵", tipo: "ugs", archivo: "clbloonsTD3.html" },
+{ nombre: "Bloons TD 4", icono: "💣", tipo: "ugs", archivo: "clbloonsTD4.html" },
+{ nombre: "Bloons TD 5", icono: "👑", tipo: "ugs", archivo: "clbtd5.html" }
+]
+}
+];
             { nombre: "Papa's Pancakeria", icono: "🥞", tipo: "ugs", archivo: "clpapaspancakeria.html" },
             { nombre: "Papa's Wingeria", icono: "🍗", tipo: "ugs", archivo: "clpapaswingeria.html" },
             { nombre: "Papa's Sushiria", icono: "🍣", tipo: "ugs", archivo: "clpapassushiria.html" },
