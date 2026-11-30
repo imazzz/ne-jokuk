@@ -41,7 +41,9 @@
 
         // Dibuja todas las tarjetas automáticamente
         LISTA_JUEGOS.forEach(juego => {
-            const enlace = `jugar.html?tipo=${juego.tipo}&url=${encodeURIComponent(juego.url)}`;
+            const enlace = juego.tipo === 'ugs' 
+    ? `jugar.html?tipo=ugs&archivo=${encodeURIComponent(juego.archivo)}` 
+    : `jugar.html?tipo=${juego.tipo}&url=${encodeURIComponent(juego.url)}`;
             const badgeHTML = juego.etiqueta ? `<span class="badge">${juego.etiqueta}</span>` : '';
             
             grid.innerHTML += `
