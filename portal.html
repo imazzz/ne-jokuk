@@ -13,7 +13,7 @@
         
         <div class="search-bar">
             <span>🔍</span>
-            <input type="text" id="buscador" placeholder="Buscar entre los juegos..." onkeyup="filtrarJuegos()">
+            <input type="text" id="buscador" placeholder="Buscar juego o saga (ej: FNAF, Mario, Pokémon)..." onkeyup="filtrarJuegos()">
         </div>
 
         <div class="nav-actions">
@@ -24,70 +24,153 @@
 
     <div class="filtros">
         <button class="filtro-btn activo" onclick="filtrarCategoria('todos', this)">🔥 Todos</button>
+        <button class="filtro-btn" onclick="filtrarCategoria('sagas', this)">📁 Sagas</button>
         <button class="filtro-btn" onclick="filtrarCategoria('accion', this)">⚔️ Acción</button>
         <button class="filtro-btn" onclick="filtrarCategoria('habilidad', this)">🎯 Habilidad</button>
         <button class="filtro-btn" onclick="filtrarCategoria('arcade', this)">🕹️ Arcade</button>
         <button class="filtro-btn" onclick="filtrarCategoria('deportes', this)">⚽ Deportes</button>
     </div>
 
-    <!-- AQUÍ SE GENERAN TODOS TUS JUEGOS AUTOMÁTICAMENTE -->
+    <!-- AQUÍ SE GENERAN TODOS TUS JUEGOS Y SAGAS -->
     <main class="poki-grid" id="grid-juegos"></main>
 
-    <!-- CARGA TU LISTA DE JUEGOS -->
+    <!-- VENTANA EMERGENTE PARA VER LOS JUEGOS DE UNA SAGA -->
+    <div class="modal-overlay" id="modal-saga" onclick="cerrarModalFondo(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="titulo-saga">Nombre de la Saga</h2>
+                <button class="cerrar-modal" onclick="cerrarModal()">✕ CERRAR</button>
+            </div>
+            <div class="modal-grid" id="grid-saga-juegos"></div>
+        </div>
+    </div>
+
     <script src="juegos.js"></script>
     <script>
         const grid = document.getElementById('grid-juegos');
-        document.getElementById('contador-juegos').textContent = `🟢 ${LISTA_JUEGOS.length} JUEGOS`;
+        
+        // Calcula el total real de juegos (sueltos + dentro de sagas)
+        let totalJuegos = 0;
+        LISTA_JUEGOS.forEach(item => {
+            totalJuegos += item.esSaga ? item.juegos.length : 1;
+        });
+        document.getElementById('contador-juegos').textContent = `🟢 ${totalJuegos} JUEGOS`;
 
-        // Dibuja todas las tarjetas automáticamente
-        LISTA_JUEGOS.forEach(juego => {
-            const enlace = juego.tipo === 'ugs' 
-    ? `jugar.html?tipo=ugs&archivo=${encodeURIComponent(juego.archivo)}` 
-    : `jugar.html?tipo=${juego.tipo}&url=${encodeURIComponent(juego.url)}`;
-            const badgeHTML = juego.etiqueta ? `<span class="badge">${juego.etiqueta}</span>` : '';
-            
-            grid.innerHTML += `
-                <a href="${enlace}" class="game-tile ${juego.tamano || ''}" data-categoria="${juego.categoria}" data-nombre="${juego.nombre.toLowerCase()}">
-                    ${badgeHTML}
-                    <div class="tile-icon">${juego.icono}</div>
-                    <div class="tile-info">
-                        <h3>${juego.nombre}</h3>
-                        <span>${juego.categoria.toUpperCase()}</span>
+        // Dibuja la cuadrícula principal
+        LISTA_JUEGOS.forEach((item, index) => {
+            if (item.esSaga) {
+                // Crea palabras clave con los nombres de todos los juegos de dentro para el buscador
+                const palabrasClave = (item.nombre + " " + item.juegos.map(j => j.nombre).join(" ")).toLowerCase();
+                
+                grid.innerHTML += `
+                    <div onclick="abrirSaga(${index})" class="game-tile es-saga ${item.tamano || ''}" data-categoria="${item.categoria}" data-essaga="true" data-nombre="${palabrasClave}">
+                        <span class="badge saga-badge">📁 SAGA (${item.juegos.length})</span>
+                        <div class="tile-icon">${item.icono}</div>
+                        <div class="tile-info">
+                            <h3>${item.nombre}</h3>
+                            <span>VER COLECCIÓN →</span>
+                        </div>
                     </div>
-                </a>
-            `;
+                `;
+            } else {
+                const enlace = item.tipo === 'ugs' 
+                    ? `jugar.html?tipo=ugs&archivo=${encodeURIComponent(item.archivo)}` 
+                    : `jugar.html?tipo=${item.tipo}&url=${encodeURIComponent(item.url)}`;
+                const badgeHTML = item.etiqueta ? `<span class="badge">${item.etiqueta}</span>` : '';
+                
+                grid.innerHTML += `
+                    <a href="${enlace}" class="game-tile ${item.tamano || ''}" data-categoria="${item.categoria}" data-essaga="false" data-nombre="${item.nombre.toLowerCase()}">
+                        ${badgeHTML}
+                        <div class="tile-icon">${item.icono}</div>
+                        <div class="tile-info">
+                            <h3>${item.nombre}</h3>
+                            <span>${item.categoria.toUpperCase()}</span>
+                        </div>
+                    </a>
+                `;
+            }
         });
 
+        // Funciones para abrir y cerrar las Sagas
+        function abrirSaga(index) {
+            const saga = LISTA_JUEGOS[index];
+            document.getElementById('titulo-saga').textContent = `${saga.icono} ${saga.nombre}`;
+            const gridSaga = document.getElementById('grid-saga-juegos');
+            gridSaga.innerHTML = '';
+
+            saga.juegos.forEach(juego => {
+                const enlace = juego.tipo === 'ugs' 
+                    ? `jugar.html?tipo=ugs&archivo=${encodeURIComponent(juego.archivo)}` 
+                    : `jugar.html?tipo=${juego.tipo}&url=${encodeURIComponent(juego.url)}`;
+
+                gridSaga.innerHTML += `
+                    <a href="${enlace}" class="game-tile" style="height: 180px;">
+                        <div class="tile-icon" style="font-size: 3.8rem;">${juego.icono}</div>
+                        <div class="tile-info" style="transform: translateY(0);">
+                            <h3 style="font-size: 1rem;">${juego.nombre}</h3>
+                            <span>JUGAR AHORA</span>
+                        </div>
+                    </a>
+                `;
+            });
+
+            document.getElementById('modal-saga').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-saga').style.display = 'none';
+        }
+
+        function cerrarModalFondo(e) {
+            if (e.target.id === 'modal-saga') cerrarModal();
+        }
+
+        // Buscador en tiempo real (busca tanto sagas como juegos de dentro)
         function filtrarJuegos() {
             const texto = document.getElementById('buscador').value.toLowerCase();
-            document.querySelectorAll('.game-tile').forEach(tarjeta => {
+            document.querySelectorAll('#grid-juegos .game-tile').forEach(tarjeta => {
                 const nombre = tarjeta.getAttribute('data-nombre');
                 tarjeta.style.display = nombre.includes(texto) ? 'flex' : 'none';
             });
         }
 
+        // Filtro por botones de categoría
         function filtrarCategoria(cat, boton) {
             document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
             boton.classList.add('activo');
 
-            document.querySelectorAll('.game-tile').forEach(tarjeta => {
+            document.querySelectorAll('#grid-juegos .game-tile').forEach(tarjeta => {
                 const categoriaJuego = tarjeta.getAttribute('data-categoria');
-                tarjeta.style.display = (cat === 'todos' || categoriaJuego === cat) ? 'flex' : 'none';
+                const esSaga = tarjeta.getAttribute('data-essaga') === 'true';
+
+                if (cat === 'todos') {
+                    tarjeta.style.display = 'flex';
+                } else if (cat === 'sagas') {
+                    tarjeta.style.display = esSaga ? 'flex' : 'none';
+                } else {
+                    tarjeta.style.display = (categoriaJuego === cat) ? 'flex' : 'none';
+                }
             });
         }
 
+        // Tecla ESC cierra primero el modal de saga; si no hay modal, activa el modo pánico
         function modoPanico() {
-            window.top.location.replace("https://google.com");
+            window.top.location.replace("https://classroom.google.com");
         }
 
         document.addEventListener('keydown', e => {
-            if (e.key === "Escape") modoPanico();
+            if (e.key === "Escape") {
+                const modal = document.getElementById('modal-saga');
+                if (modal.style.display === 'flex') {
+                    cerrarModal();
+                } else {
+                    modoPanico();
+                }
+            }
         });
     </script>
 
 </body>
 </html>
-
-
 </body>
 </html>
