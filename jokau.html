@@ -1,88 +1,95 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <title>Jugando - NE-JOKUK</title>
-    <link rel="stylesheet" href="https://jsdelivr.net" type="text/css">
     <style>
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #06070a; }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #06070a;
+        }
         #volver-btn {
-            position: fixed; top: 12px; left: 12px; z-index: 99999;
-            background: rgba(16, 19, 31, 0.85); color: #00f3ff; border: 1px solid #00f3ff;
-            padding: 8px 14px; border-radius: 8px; font-family: sans-serif; font-weight: 800;
-            font-size: 12px; text-decoration: none; backdrop-filter: blur(5px); transition: 0.2s; opacity: 0.4;
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 99999;
+            background: rgba(16, 19, 31, 0.85);
+            color: #00f3ff;
+            border: 1px solid #00f3ff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: sans-serif;
+            font-weight: 800;
+            font-size: 12px;
+            text-decoration: none;
+            opacity: 0.4;
+            transition: 0.2s;
         }
-        #volver-btn:hover { opacity: 1; background: #00f3ff; color: #06070a; box-shadow: 0 0 15px rgba(0, 243, 255, 0.6); }
+        #volver-btn:hover {
+            opacity: 1;
+            background: #00f3ff;
+            color: #06070a;
+        }
         #pantalla-carga {
-            position: fixed; inset: 0; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; color: #00f3ff;
-            font-family: sans-serif; font-weight: 900; font-size: 1.5rem; letter-spacing: 2px;
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00f3ff;
+            font-family: sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
         }
-        iframe { width: 100%; height: 100%; border: none; display: none; }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: none;
+        }
     </style>
 </head>
 <body>
     <a href="portal.html" id="volver-btn">← NE-JOKUK</a>
     <div id="pantalla-carga">⚡ CARGANDO JUEGO...</div>
-
-    <!-- CONTENEDOR FLASH -->
-    <div id="waflashContainer" style="display:none;">
-        <canvas class="waflashCanvas" id="canvas" tabindex="1"></canvas>
-    </div>
-
-    <!-- CONTENEDOR UNIVERSAL HTML / EMULADORES -->
     <iframe id="visor-html"></iframe>
 
-    <script type="module" crossorigin="anonymous">
-        import { createWaflash } from 'https://jsdelivr.net';
-
+    <script>
         const params = new URLSearchParams(window.location.search);
         const archivo = params.get('archivo');
-        const urlJuego = params.get('url');
-        const tipo = params.get('tipo');
         const carga = document.getElementById('pantalla-carga');
+        const visor = document.getElementById('visor-html');
 
-        // Servidores espejo de UGS Files
-        const SERVIDORES_UGS = [
+        const SERVIDORES = [
             "https://jsdelivr.net",
             "https://githubusercontent.com"
         ];
 
-        async function iniciar() {
-            if (tipo === 'swf' && urlJuego) {
-                carga.style.display = 'none';
-                document.getElementById('waflashContainer').style.display = 'block';
-                const canvas = document.getElementById('canvas');
-                canvas.focus();
-                canvas.addEventListener("keydown", e => { e.preventDefault(); e.stopPropagation(); });
-                canvas.addEventListener("click", () => canvas.focus());
-                createWaflash(urlJuego, {});
-            } 
-            else if (tipo === 'ugs' && archivo) {
-                for (let base of SERVIDORES_UGS) {
-                    try {
-                        const res = await fetch(base + encodeURIComponent(archivo));
-                        if (res.ok) {
-                            const htmlCodigo = await res.text();
-                            const visor = document.getElementById('visor-html');
-                            visor.style.display = 'block';
-                            visor.srcdoc = htmlCodigo;
-                            carga.style.display = 'none';
-                            return;
-                        }
-                    } catch (e) {}
-                }
-                carga.innerHTML = "❌ Error al conectar con el servidor del juego.";
-            } 
-            else if (urlJuego) {
-                carga.style.display = 'none';
-                const visor = document.getElementById('visor-html');
-                visor.style.display = 'block';
-                visor.src = urlJuego;
+        async function cargarJuego() {
+            if (!archivo) {
+                carga.textContent = "❌ No se ha especificado ningún juego.";
+                return;
             }
+            for (let base of SERVIDORES) {
+                try {
+                    const respuesta = await fetch(base + encodeURIComponent(archivo));
+                    if (respuesta.ok) {
+                        const codigo = await respuesta.text();
+                        visor.style.display = 'block';
+                        visor.srcdoc = codigo;
+                        carga.style.display = 'none';
+                        return;
+                    }
+                } catch (e) {}
+            }
+            carga.textContent = "❌ Error al cargar el juego desde el servidor.";
         }
 
-        iniciar();
+        cargarJuego();
     </script>
 </body>
 </html>
