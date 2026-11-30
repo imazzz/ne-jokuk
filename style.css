@@ -277,6 +277,97 @@ body {
     border-color: #1e2438;
     box-shadow: none;
 }
+/* ESTILO ESPECIAL PARA TARJETAS DE SAGA */
+.game-tile.es-saga {
+    border-color: var(--neon-purple);
+    background: linear-gradient(145deg, #1b1138 0%, #10131f 100%);
+    cursor: pointer;
+}
+
+.game-tile.es-saga:hover {
+    border-color: #e066ff;
+    box-shadow: 0 15px 35px rgba(188, 19, 254, 0.45);
+}
+
+.badge.saga-badge {
+    background: linear-gradient(90deg, var(--neon-purple), #7928ca);
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.7);
+}
+
+/* VENTANA MODAL DE SAGA */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 7, 10, 0.88);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-box {
+    background: #10131f;
+    border: 2px solid var(--neon-purple);
+    box-shadow: 0 0 40px rgba(188, 19, 254, 0.35);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 950px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: rgba(27, 17, 56, 0.8);
+    border-bottom: 1px solid rgba(188, 19, 254, 0.3);
+}
+
+.modal-header h2 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #fff, var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cerrar-modal {
+    background: rgba(255, 0, 85, 0.2);
+    color: var(--neon-pink);
+    border: 2px solid var(--neon-pink);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cerrar-modal:hover {
+    background: var(--neon-pink);
+    color: white;
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    padding: 25px 30px;
+    overflow-y: auto;
+}
+
     color: #aaa;
     cursor: not-allowed;
 }
