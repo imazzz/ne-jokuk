@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <link rel="icon" href="https://google.com">
+    <style>
+        body {
+            font-family: arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #fff;
+            color: #202124;
+        }
+        .logo {
+            font-size: 85px;
+            font-weight: bold;
+            letter-spacing: -4px;
+            margin-bottom: 25px;
+            user-select: none;
+        }
+        .g1 { color: #4285F4; }
+        .o1 { color: #EA4335; }
+        .o2 { color: #FBBC05; }
+        .g2 { color: #4285F4; }
+        .l  { color: #34A853; }
+        .e  { color: #EA4335; }
+
+        .search-box {
+            width: 90%;
+            max-width: 580px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            padding: 10px 20px;
+            box-shadow: none;
+            transition: box-shadow 0.2s;
+        }
+        .search-box:hover, .search-box:focus-within {
+            box-shadow: 0 1px 6px rgba(32,33,36,.28);
+            border-color: rgba(223,225,229,0);
+        }
+        input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+        .buttons {
+            margin-top: 28px;
+        }
+        button {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            margin: 11px 4px;
+            padding: 0 16px;
+            height: 36px;
+            cursor: pointer;
+        }
+        button:hover {
+            border: 1px solid #dadce0;
+            color: #202124;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo">
+        <span class="g1">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span>
+    </div>
+
+    <form class="search-box" id="form-busqueda">
+        <span>🔍</span>
+        <input type="text" id="entrada" placeholder="Buscar en Google o escribir una URL" autocomplete="off" autofocus>
+    </form>
+
+    <div class="buttons">
+        <button type="button" onclick="procesarBusqueda()">Buscar con Google</button>
+        <button type="button" onclick="procesarBusqueda()">Voy a tener suerte</button>
+    </div>
+
+    <script>
+        // CAMBIA AQUÍ TU CÓDIGO SECRETO
+        const CODIGO_SECRETO = "nejokuk";
+
+        document.getElementById("form-busqueda").addEventListener("submit", function(e) {
+            e.preventDefault();
+            procesarBusqueda();
+        });
+
+        function procesarBusqueda() {
+            const texto = document.getElementById("entrada").value.trim().toLowerCase();
+
+            if (texto === CODIGO_SECRETO) {
+                abrirEnAboutBlank();
+            } else if (texto !== "") {
+                // Si no es el código secreto, busca en Google de verdad para no levantar sospechas
+                window.location.href = "https://google.com" + encodeURIComponent(texto);
+            }
+        }
+
+        function abrirEnAboutBlank() {
+            const nuevaVentana = window.open("about:blank", "_blank");
+            if (!nuevaVentana) {
+                alert("Activa las ventanas emergentes (pop-ups) en Chrome para abrir la página.");
+                return;
+            }
+
+            const doc = nuevaVentana.document;
+            const iframe = doc.createElement("iframe");
+            
+            doc.title = "Clases - Google Drive"; // Título falso en la pestaña
+            iframe.style.position = "fixed";
+            iframe.style.top = "0";
+            iframe.style.left = "0";
+            iframe.style.width = "100%";
+            iframe.style.height = "100%";
+            iframe.style.border = "none";
+            iframe.src = "portal.html"; // Carga tu catálogo de juegos dentro
+
+            doc.body.style.margin = "0";
+            doc.body.appendChild(iframe);
+
+            // Redirige la pestaña original a Google Drive para borrar el rastro del historial
+            window.location.replace("https://google.com");
+        }
+    </script>
+
+</body>
+</html>
