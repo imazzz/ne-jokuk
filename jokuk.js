@@ -1,20 +1,27 @@
 const LISTA_JUEGOS = [
-    {
-        nombre: "Atrapa el Cuadrado",
-        categoria: "habilidad",
-        icono: "🎯",
-        etiqueta: "🔥 TOP 1",
-        tamano: "tile-grande", // Opciones: "", "tile-grande", "tile-ancho", "tile-alto"
-        tipo: "html",
-        url: "juego1.html"
-    },
-    {
-        nombre: "Henry Stickmin: Bank",
-        categoria: "accion",
-        icono: "💰",
-        etiqueta: "🔥 NUEVO",
-        tamano: "tile-ancho",
-        tipo: "swf",
-        url: "https://jsdelivr.net"
-    }
+    { nombre: "1v1.LOL", categoria: "accion", icono: "🔫", etiqueta: "🔥 TOP 1", tamano: "tile-grande", tipo: "ugs", archivo: "cl1v1maybeidk.html" },
+    { nombre: "Minecraft 1.8.8", categoria: "arcade", icono: "⛏️", etiqueta: "🔥 HOT", tamano: "tile-ancho", tipo: "ugs", archivo: "EaglercraftX 1.8.8(u29).html" },
+    { nombre: "Subway Surfers Barcelona", categoria: "arcade", icono: "🏃", etiqueta: "NUEVO", tamano: "tile-alto", tipo: "ugs", archivo: "clsubwaysurfersbarcelona.html" },
+    { nombre: "Geometry Dash Lite", categoria: "habilidad", icono: "🟨", etiqueta: "🔥", tamano: "", tipo: "ugs", archivo: "clgdlite.html" },
+    { nombre: "Slope", categoria: "habilidad", icono: "🟢", etiqueta: "", tamano: "", tipo: "ugs", archivo: "clslopeplus.html" },
+    { nombre: "Retro Bowl", categoria: "deportes", icono: "🏈", etiqueta: "TOP", tamano: "tile-ancho", tipo: "ugs", archivo: "clretrobowl.html" },
+    { nombre: "FNAF 1", categoria: "accion", icono: "🐻", etiqueta: "TERROR", tamano: "", tipo: "ugs", archivo: "clFNAF.html" },
+    { nombre: "FNAF 2", categoria: "accion", icono: "🐰", etiqueta: "", tamano: "", tipo: "ugs", archivo: "clFNAF2.html" },
+    { nombre: "BitLife", categoria: "arcade", icono: "👶", etiqueta: "", tamano: "", tipo: "ugs", archivo: "clbitlife.html" },
+    { nombre: "Moto X3M", categoria: "deportes", icono: "🏍️", etiqueta: "", tamano: "", tipo: "ugs", archivo: "clmotox3mm.html" },
+    { nombre: "Drift Hunters", categoria: "deportes", icono: "🏎️", etiqueta: "3D", tamano: "tile-ancho", tipo: "ugs", archivo: "cldrifthuntersmerge.html" },
+    { nombre: "Drive Mad", categoria: "habilidad", icono: "🚙", etiqueta: "", tamano: "", tipo: "ugs", archivo: "cldrivemady.html" },
+    { nombre: "Stickman Hook", categoria: "habilidad", icono: "🕷️", etiqueta: "", tamano: "", tipo: "ugs", archivo: "clstickmanhook.html" },
+    { nombre: "Superhot", categoria: "accion", icono: "🔺", etiqueta: "FPS", tamano: "", tipo: "ugs", archivo: "clsuperhot.html" },
+    { nombre: "Among Us", categoria: "arcade", icono: "🚀", etiqueta: "", tamano: "", tipo: "ugs", archivo: "clamongus.html" },
+    { nombre: "Mario Kart 64", categoria: "deportes", icono: "🍄", etiqueta: "N64", tamano: "tile-ancho", tipo: "ugs", archivo: "clmariokart64.html" },
+    { nombre: "Super Mario 64", categoria: "arcade", icono: "⭐", etiqueta: "N64", tamano: "", tipo: "ugs", archivo: "clsupermario64.html" },
+    { nombre: "Pokemon Esmeralda", categoria: "arcade", icono: "🐉", etiqueta: "GBA", tamano: "", tipo: "ugs", archivo: "clpokemonemerald.html" },
+    { nombre: "Pokemon Rojo Fuego", categoria: "arcade", icono: "🔥", etiqueta: "GBA", tamano: "", tipo: "ugs", archivo: "clpokemonfirered.html" },
+    { nombre: "FIFA 11", categoria: "deportes", icono: "⚽", etiqueta: "NDS", tamano: "", tipo: "ugs", archivo: "clFIFA11.html" },
+    { nombre: "GTA Chinatown Wars", categoria: "accion", icono: "🚓", etiqueta: "NDS", tamano: "", tipo: "ugs", archivo: "clgtachina.html" },
+    { nombre: "Henry Stickmin: Bank", categoria: "accion", icono: "💰", etiqueta: "", tamano: "", tipo: "ugs", archivo: "clstickminbreakingbank.html" },
+    { nombre: "Henry Stickmin: Prison", categoria: "accion", icono: "⛓️", etiqueta: "", tamano: "", tipo: "ugs", archivo: "clstickminescapingprison.html" },
+    { nombre: "Happy Wheels", categoria: "habilidad", icono: "🦽", etiqueta: "", tamano: "", tipo: "ugs", archivo: "clhappywheels.html" },
+    { nombre: "Atrapa el Cuadrado", categoria: "habilidad", icono: "🎯", etiqueta: "", tamano: "", tipo: "html", url: "juego1.html" }
 ];
