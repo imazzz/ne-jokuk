@@ -1,0 +1,91 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+}
+
+header {
+    margin-bottom: 40px;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #00ffcc;
+    margin-bottom: 10px;
+}
+
+.catalogo {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tarjeta-juego {
+    background-color: #1e1e2e;
+    border: 2px solid #2e2e42;
+    border-radius: 12px;
+    padding: 20px;
+    width: 280px;
+    transition: transform 0.2s;
+}
+
+.tarjeta-juego:hover {
+    transform: translateY(-5px);
+    border-color: #00ffcc;
+}
+
+.portada {
+    font-size: 4rem;
+    background: #2a2a40;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.tarjeta-juego h2 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.tarjeta-juego p {
+    color: #a0a0b0;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    min-height: 40px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #00ffcc;
+    color: #121212;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+.boton:hover {
+    background-color: #00cca3;
+}
+
+.bloqueado {
+    opacity: 0.6;
+}
+
+.disabled {
+    background-color: #555;
+    color: #aaa;
+    cursor: not-allowed;
+}
