@@ -13,7 +13,7 @@ form.addEventListener("submit", function(event) {
     message.style.color = "green";
 
     setTimeout(function() {
-      window.location.href = "jokuk.html";
+      window.location.href = "jokau.html";
     }, 500);
 
   } else {
