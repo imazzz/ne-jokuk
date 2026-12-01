@@ -4,35 +4,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GAME ZONE</title>
+  <title>Jokau Games</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="games-page">
+<body>
 
   <header class="games-header">
-    <h1>🎮 GAME ZONE</h1>
-    <p>Tu colección de juegos favoritos</p>
+    <h1>🎮 Jokau Games</h1>
+    <p>Tu biblioteca de juegos</p>
   </header>
 
-  <main class="games-container">
-    <h2>Todos los juegos</h2>
+  <main class="games-main">
+    <input
+      type="search"
+      id="gameSearch"
+      placeholder="Buscar entre cientos de juegos..."
+    >
 
-    <div class="games-grid">
+    <nav id="categories">
+      <button data-category="Todos">Todos</button>
+      <button data-category="Acción">Acción</button>
+      <button data-category="Aventura">Aventura</button>
+      <button data-category="Deportes">Deportes</button>
+      <button data-category="Clásicos">Clásicos</button>
+    </nav>
 
-      <!-- JUEGO 1 -->
-      <div class="game-card">
-        <div class="game-icon">🕹️</div>
-        <h3>Mi primer juego</h3>
-        <p>¡Próximamente!</p>
-        <button disabled>Próximamente</button>
-      </div>
-
-      <!-- AQUÍ AÑADIREMOS MÁS JUEGOS -->
-
-    </div>
-
-    <a class="back-button" href="index.html">← Volver al buscador</a>
+    <section id="gamesGrid" class="games-grid">
+      <!-- Aquí aparecerán los juegos automáticamente -->
+    </section>
   </main>
 
+  <script src="jokau.js"></script>
 </body>
 </html>
