@@ -125,6 +125,25 @@ body {
   padding: 13px 22px;
   background: #0060df;
   color: white;
+.game-card button {
+  background: #0060df;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.game-card button:hover:not(:disabled) {
+  background: #004bb5;
+}
+
+.game-card button:disabled {
+  background: #aab4c5;
+  cursor: not-allowed;
+}
+
   border-radius: 25px;
   text-decoration: none;
 }
