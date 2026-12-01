@@ -1,95 +1,55 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Jugando - NE-JOKUK</title>
-    <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #06070a;
-        }
-        #volver-btn {
-            position: fixed;
-            top: 12px;
-            left: 12px;
-            z-index: 99999;
-            background: rgba(16, 19, 31, 0.85);
-            color: #00f3ff;
-            border: 1px solid #00f3ff;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-family: sans-serif;
-            font-weight: 800;
-            font-size: 12px;
-            text-decoration: none;
-            opacity: 0.4;
-            transition: 0.2s;
-        }
-        #volver-btn:hover {
-            opacity: 1;
-            background: #00f3ff;
-            color: #06070a;
-        }
-        #pantalla-carga {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #00f3ff;
-            font-family: sans-serif;
-            font-weight: 900;
-            font-size: 1.5rem;
-        }
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Zone - Juegos</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <a href="portal.html" id="volver-btn">← NE-JOKUK</a>
-    <div id="pantalla-carga">⚡ CARGANDO JUEGO...</div>
-    <iframe id="visor-html"></iframe>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const archivo = params.get('archivo');
-        const carga = document.getElementById('pantalla-carga');
-        const visor = document.getElementById('visor-html');
+<body class="games-page">
 
-        const SERVIDORES = [
-            "https://jsdelivr.net",
-            "https://githubusercontent.com"
-        ];
+  <header class="games-header">
+    <h1>🎮 GAME ZONE</h1>
+    <p>¡Bienvenido a tu colección de juegos!</p>
+  </header>
 
-        async function cargarJuego() {
-            if (!archivo) {
-                carga.textContent = "❌ No se ha especificado ningún juego.";
-                return;
-            }
-            for (let base of SERVIDORES) {
-                try {
-                    const respuesta = await fetch(base + encodeURIComponent(archivo));
-                    if (respuesta.ok) {
-                        const codigo = await respuesta.text();
-                        visor.style.display = 'block';
-                        visor.srcdoc = codigo;
-                        carga.style.display = 'none';
-                        return;
-                    }
-                } catch (e) {}
-            }
-            carga.textContent = "❌ Error al cargar el juego desde el servidor.";
-        }
+  <main class="games-container">
 
-        cargarJuego();
-    </script>
+    <h2>Todos los juegos</h2>
+
+    <div class="games-grid">
+
+      <div class="game-card">
+        <div class="game-icon">🕹️</div>
+        <h3>Juego 1</h3>
+        <p>Próximamente...</p>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🚀</div>
+        <h3>Juego 2</h3>
+        <p>Próximamente...</p>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🏎️</div>
+        <h3>Juego 3</h3>
+        <p>Próximamente...</p>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🎯</div>
+        <h3>Juego 4</h3>
+        <p>Próximamente...</p>
+      </div>
+
+    </div>
+
+    <a class="back-button" href="index.html">← Volver al buscador</a>
+
+  </main>
+
 </body>
 </html>
